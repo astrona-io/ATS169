@@ -1,0 +1,61 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-169-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  type: kind
+  kind:
+    image: kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    nodes:
+      workers: 1
+    preloadImages:
+    - registry.k8s.io/metrics-server/metrics-server:v0.9.0
+    - docker.io/library/nginx:1.30.8-alpine
+    - docker.io/library/busybox:1.37.0
+    - docker.io/curlimages/curl:8.22.0
+    addons:
+      metricsServer: true
+bootstrap:
+  init:
+  - name: seed-lab
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: testing/verify-start.sh
+  - name: reference-result
+    type: file
+    source: solution/apply.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: testing/wait-solved.sh
+validation:
+  scripts:
+  - name: cpu-request
+    description: The container web of the Deployment probe requests 20m CPU, and the
+      new pods are rolled out
+    type: file
+    source: validation/validate-cpu-request.sh
+    points: 1
+  - name: autoscaler
+    description: The HorizontalPodAutoscaler probe scales the Deployment probe between
+      1 and 4 replicas at 50% average CPU utilization and can compute its metric
+    type: file
+    source: validation/validate-autoscaler.sh
+    points: 1
+  - name: scaled-out
+    description: Under load the HorizontalPodAutoscaler raised probe to at least 2
+      ready replicas and recorded the scale-out event
+    type: file
+    source: validation/validate-scaled-out.sh
+    points: 1

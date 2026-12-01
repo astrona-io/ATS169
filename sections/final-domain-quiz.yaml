@@ -1,0 +1,343 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats169-final
+course_id: ATS169
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats169-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a Helm chart, values and a release are.
+  source_readings:
+  - sections/section-010/module-10/course-010-helm-charts-and-releases.md
+  prompt: You run `helm install beacon ./beacon` twice in two namespaces. How many charts and how many releases are there?
+  options:
+  - id: a
+    text: Two charts and one release.
+    explanation: The chart is the same package both times.
+  - id: b
+    text: One chart and two releases.
+    explanation: Correct. A release is one installed copy of a chart.
+  - id: c
+    text: One chart and one release.
+    explanation: Each install creates its own release.
+  - id: d
+    text: No release until you run `helm upgrade`.
+    explanation: '`helm install` creates the release at revision 1.'
+  correct_option: b
+  explanation: A chart is the package; a release is one installation of it with its own name, namespace and values.
+- id: ats169-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a chart with your own values.
+  source_readings:
+  - sections/section-010/module-10/course-010-helm-charts-and-releases.md
+  prompt: Which command renders the manifests of a chart with `replicaCount=2` without changing the cluster?
+  options:
+  - id: a
+    text: '`helm install beacon ./beacon --set replicaCount=2`'
+    explanation: That installs the release.
+  - id: b
+    text: '`helm template beacon ./beacon --set replicaCount=2`'
+    explanation: Correct. It prints the rendered manifests only.
+  - id: c
+    text: '`helm upgrade beacon ./beacon --set replicaCount=2`'
+    explanation: That changes the release.
+  - id: d
+    text: '`helm list --set replicaCount=2`'
+    explanation: '`helm list` shows releases and takes no values.'
+  correct_option: b
+  explanation: '`helm template` renders locally, which is a good way to check values before you install.'
+- id: ats169-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Upgrade a release without losing its values.
+  source_readings:
+  - sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  prompt: You installed a release with `--set replicaCount=2`. Then you run `helm upgrade` with only `--set image.tag=1.31.10-alpine`. What happens to `replicaCount`?
+  options:
+  - id: a
+    text: It stays 2.
+    explanation: Without `--reuse-values`, Helm starts again from the chart defaults.
+  - id: b
+    text: It goes back to the default in `values.yaml`.
+    explanation: Correct. Add `--reuse-values` or repeat the earlier values.
+  - id: c
+    text: The upgrade fails.
+    explanation: The upgrade works; it just uses the defaults.
+  - id: d
+    text: It becomes 0.
+    explanation: Helm uses the chart default, not zero.
+  correct_option: b
+  explanation: An upgrade uses the chart defaults plus the values you give now, unless you pass `--reuse-values`.
+- id: ats169-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Roll back a release.
+  source_readings:
+  - sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  prompt: A release is at revision 3 and you run `helm rollback beacon 1`. Which revision number does the release show afterwards?
+  options:
+  - id: a
+    text: '1'
+    explanation: A rollback does not rewrite history.
+  - id: b
+    text: '2'
+    explanation: Revision 2 stays as it was.
+  - id: c
+    text: '4'
+    explanation: Correct. Helm records the rollback as a new revision with the content of revision 1.
+  - id: d
+    text: '3'
+    explanation: The rollback creates a new revision.
+  correct_option: c
+  explanation: Every install, upgrade and rollback adds a revision; `helm history` lists them.
+- id: ats169-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a Kustomize overlay.
+  source_readings:
+  - sections/section-010/module-10/course-030-kustomize-overlays.md
+  prompt: An overlay `overlays/prod` must change the replica count of the base without copying it. What does its `kustomization.yaml` list?
+  options:
+  - id: a
+    text: '`resources: [../../base]` plus a `replicas` entry.'
+    explanation: Correct. The overlay points at the base and adds only its changes.
+  - id: b
+    text: A full copy of every base manifest.
+    explanation: Copies are what Kustomize avoids.
+  - id: c
+    text: A `values.yaml` file.
+    explanation: That is Helm, not Kustomize.
+  - id: d
+    text: Only `namespace:`.
+    explanation: That sets the namespace but does not change replicas.
+  correct_option: a
+  explanation: An overlay references the base with `resources` and adds patches, labels, replicas or a namespace.
+- id: ats169-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between Helm and Kustomize.
+  source_readings:
+  - sections/section-010/module-10/course-030-kustomize-overlays.md
+  prompt: Which tool is built into `kubectl`?
+  options:
+  - id: a
+    text: Helm.
+    explanation: Helm is a separate command.
+  - id: b
+    text: Flux.
+    explanation: Flux runs controllers in the cluster.
+  - id: c
+    text: Kustomize, through `kubectl apply -k` and `kubectl kustomize`.
+    explanation: Correct.
+  - id: d
+    text: OpenTelemetry.
+    explanation: OpenTelemetry has nothing to do with manifests.
+  correct_option: c
+  explanation: Kustomize ships with kubectl; Helm is its own CLI with templates and releases.
+- id: ats169-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare push and pull delivery.
+  source_readings:
+  - sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  prompt: In pull-based delivery, what applies a new commit to the cluster?
+  options:
+  - id: a
+    text: The CI pipeline, with a kubeconfig.
+    explanation: That is push delivery.
+  - id: b
+    text: An agent inside the cluster that reads Git, such as Flux.
+    explanation: Correct.
+  - id: c
+    text: The developer, with `kubectl apply`.
+    explanation: Manual applies are not GitOps.
+  - id: d
+    text: The container registry.
+    explanation: A registry stores images only.
+  correct_option: b
+  explanation: In pull delivery an agent in the cluster pulls the desired state and reconciles it continuously.
+- id: ats169-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the GitOps principles.
+  source_readings:
+  - sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  prompt: Somebody runs `kubectl scale` on a Deployment that Flux manages from Git. What happens at the next reconcile?
+  options:
+  - id: a
+    text: Flux commits the new count to Git.
+    explanation: Flux reads Git; it does not write manual changes back.
+  - id: b
+    text: Flux sets the count back to the value in Git.
+    explanation: Correct. Git is the source of truth, and Flux continuously reconciles.
+  - id: c
+    text: Flux deletes the Deployment.
+    explanation: Flux corrects the drift; it does not delete the object.
+  - id: d
+    text: Nothing; Flux only acts on new commits.
+    explanation: Flux reconciles on every interval, not only on new commits.
+  correct_option: b
+  explanation: Continuous reconciliation removes drift between the cluster and Git.
+- id: ats169-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what source-controller and kustomize-controller do.
+  source_readings:
+  - sections/section-010/module-20/course-020-flux-sources-and-kustomizations.md
+  prompt: Which Flux object tells source-controller which repository and branch to fetch?
+  options:
+  - id: a
+    text: '`Kustomization`'
+    explanation: A Flux Kustomization applies a path from a source.
+  - id: b
+    text: '`HelmRelease`'
+    explanation: That installs a Helm chart.
+  - id: c
+    text: '`GitRepository`'
+    explanation: Correct.
+  - id: d
+    text: '`Deployment`'
+    explanation: A Deployment runs pods.
+  correct_option: c
+  explanation: '`GitRepository`: URL, branch, interval. source-controller fetches it and stores an artifact.'
+- id: ats169-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain pruning.
+  source_readings:
+  - sections/section-010/module-20/course-030-change-the-app-through-git.md
+  prompt: 'A Flux `Kustomization` has `prune: true`. You delete `apps/service.yaml` from Git and push. What does Flux do?'
+  options:
+  - id: a
+    text: Nothing; it only creates and updates objects.
+    explanation: That is the behaviour with pruning off.
+  - id: b
+    text: It deletes the Service it applied earlier.
+    explanation: Correct. Pruning removes objects that are no longer in the source.
+  - id: c
+    text: It deletes the whole namespace.
+    explanation: It deletes only the objects removed from Git.
+  - id: d
+    text: It reverts your commit.
+    explanation: Flux never writes to Git.
+  correct_option: b
+  explanation: 'With `prune: true`, kustomize-controller deletes objects it applied that are no longer in Git.'
+- id: ats169-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell metrics, logs and traces apart.
+  source_readings:
+  - sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  prompt: Which question does a metric answer best?
+  options:
+  - id: a
+    text: Where did one request spend its time?
+    explanation: That is a trace.
+  - id: b
+    text: What exact error did the pod print at 10:02?
+    explanation: That is a log.
+  - id: c
+    text: How much CPU did the service use over the last hour, and is it rising?
+    explanation: Correct. Metrics are numbers over time.
+  - id: d
+    text: Which node did the scheduler choose?
+    explanation: That is in the pod spec and its events.
+  correct_option: c
+  explanation: 'Metrics: how much over time. Logs: what happened. Traces: where one request went.'
+- id: ats169-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name Prometheus and OpenTelemetry and their roles.
+  source_readings:
+  - sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  prompt: How does Prometheus usually get metrics from an application?
+  options:
+  - id: a
+    text: The application writes them into etcd.
+    explanation: etcd holds Kubernetes objects, not metrics.
+  - id: b
+    text: Prometheus scrapes an HTTP endpoint such as `/metrics` at a fixed interval.
+    explanation: Correct.
+  - id: c
+    text: kubectl top sends them to Prometheus.
+    explanation: kubectl top only reads the Metrics API.
+  - id: d
+    text: Jaeger forwards them.
+    explanation: Jaeger stores traces.
+  correct_option: b
+  explanation: Prometheus pulls (scrapes) metrics and stores them as time series.
+- id: ats169-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what metrics-server does.
+  source_readings:
+  - sections/section-010/module-30/course-020-resource-metrics-and-kubectl-top.md
+  prompt: Where does metrics-server get CPU and memory numbers from?
+  options:
+  - id: a
+    text: From Prometheus.
+    explanation: metrics-server does not need Prometheus.
+  - id: b
+    text: From the kubelet on every node.
+    explanation: Correct. It collects them every 15 seconds and keeps the latest values.
+  - id: c
+    text: From etcd.
+    explanation: Usage numbers are not stored in etcd.
+  - id: d
+    text: From the container registry.
+    explanation: A registry stores images only.
+  correct_option: b
+  explanation: kubelet measures; metrics-server collects and serves the Metrics API through an APIService.
+- id: ats169-final-q14
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create an HPA and watch it scale out and in.
+  source_readings:
+  - sections/section-010/module-30/course-030-scale-with-the-hpa.md
+  prompt: The load on a Deployment with an HPA stops. When does the HPA remove the extra pods?
+  options:
+  - id: a
+    text: At once.
+    explanation: Scale-in waits on purpose.
+  - id: b
+    text: After the scale-down stabilization window, 5 minutes by default.
+    explanation: Correct.
+  - id: c
+    text: Never; you must scale in by hand.
+    explanation: The HPA scales in on its own.
+  - id: d
+    text: Only when the pods are deleted.
+    explanation: The HPA lowers the replica count of the Deployment.
+  correct_option: b
+  explanation: The HPA keeps the highest recommendation of the last 5 minutes before it scales in.
+- id: ats169-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why the HPA needs CPU requests.
+  source_readings:
+  - sections/section-010/module-30/course-040-fix-an-hpa-that-cannot-scale.md
+  prompt: An HPA shows `ScalingActive False` with `missing request for cpu`. What does `AbleToScale True` in the same output tell you?
+  options:
+  - id: a
+    text: The HPA computed a new replica count.
+    explanation: ScalingActive False means it could not compute one.
+  - id: b
+    text: The controller can read and change the scale of the target; only the metric is missing.
+    explanation: Correct.
+  - id: c
+    text: metrics-server is broken.
+    explanation: The message points at the request, not at metrics-server.
+  - id: d
+    text: The Deployment does not exist.
+    explanation: Then AbleToScale would be False.
+  correct_option: b
+  explanation: AbleToScale is about the target; ScalingActive is about the metric. Add the CPU request.

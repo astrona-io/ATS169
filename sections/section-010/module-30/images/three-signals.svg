@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Metrics, logs and traces and the tools that handle them</title>
+  <desc id="desc">Left: the application with the OpenTelemetry SDK. Its metrics go to Prometheus, which scrapes them; its logs go through Fluent Bit to a log store; its traces go through the OpenTelemetry Collector to Jaeger. Grafana on the right reads the stored data and draws dashboards.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="ask" x="20" y="80" width="170" height="110" rx="8"/>
+  <text class="strong" x="105" y="115" text-anchor="middle">application</text>
+  <text x="105" y="140" text-anchor="middle">OpenTelemetry</text>
+  <text x="105" y="160" text-anchor="middle">SDK</text>
+  <text class="label" x="300" y="26">SIGNAL, THEN STORE</text>
+  <rect class="box" x="300" y="40" width="200" height="50" rx="8"/><text x="400" y="62" text-anchor="middle">metrics</text><text class="code" x="400" y="80" text-anchor="middle">Prometheus scrapes</text>
+  <rect class="box" x="300" y="115" width="200" height="50" rx="8"/><text x="400" y="137" text-anchor="middle">logs</text><text class="code" x="400" y="155" text-anchor="middle">Fluent Bit ships</text>
+  <rect class="box" x="300" y="190" width="200" height="50" rx="8"/><text x="400" y="212" text-anchor="middle">traces</text><text class="code" x="400" y="230" text-anchor="middle">OTel Collector</text>
+  <path class="line" d="M190 110 L297 68" marker-end="url(#arrow)"/>
+  <path class="line" d="M190 140 L297 140" marker-end="url(#arrow)"/>
+  <path class="line" d="M190 170 L297 212" marker-end="url(#arrow)"/>
+  <rect class="box" x="540" y="40" width="100" height="50" rx="8"/><text class="code" x="590" y="70" text-anchor="middle">Prometheus</text>
+  <rect class="box" x="540" y="115" width="100" height="50" rx="8"/><text class="code" x="590" y="145" text-anchor="middle">log store</text>
+  <rect class="box" x="540" y="190" width="100" height="50" rx="8"/><text class="code" x="590" y="220" text-anchor="middle">Jaeger</text>
+  <path class="line" d="M500 65 L537 65" marker-end="url(#arrow)"/>
+  <path class="line" d="M500 140 L537 140" marker-end="url(#arrow)"/>
+  <path class="line" d="M500 215 L537 215" marker-end="url(#arrow)"/>
+  <rect class="ok" x="670" y="100" width="95" height="80" rx="8"/><text class="strong" x="717" y="135" text-anchor="middle">Grafana</text><text x="717" y="157" text-anchor="middle">dashboards</text>
+  <path class="okline" d="M640 65 L668 110" marker-end="url(#arrowok)"/>
+  <path class="okline" d="M640 140 L668 140" marker-end="url(#arrowok)"/>
+  <path class="okline" d="M640 215 L668 170" marker-end="url(#arrowok)"/>
+  <text class="label" x="20" y="280">how much? = metrics; what happened? = logs; where did the time go? = traces</text>
+</svg>

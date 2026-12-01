@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats169-010-03
+course_id: ATS169
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Delivering And Running Apps
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats169-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell metrics, logs and traces apart.
+  source_readings:
+  - sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  prompt: A request to your shop is slow, and it passes through five services. Which signal shows how long each service took for that one request?
+  options:
+  - id: a
+    text: A metric.
+    explanation: A metric gives numbers over time, such as the average latency, not the steps of one request.
+  - id: b
+    text: A log line.
+    explanation: A log line records one event in one service; it does not join the services together.
+  - id: c
+    text: A trace.
+    explanation: Correct. A trace follows one request, with one span for each step and its duration.
+  - id: d
+    text: A Kubernetes event.
+    explanation: Events record changes to objects, such as a pod being scheduled.
+  correct_option: c
+  explanation: 'Metrics: how much. Logs: what happened. Traces: where one request spent its time.'
+- id: ats169-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name Prometheus and OpenTelemetry and their roles.
+  source_readings:
+  - sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  prompt: What is the role of OpenTelemetry?
+  options:
+  - id: a
+    text: It stores metrics as time series and answers PromQL queries.
+    explanation: That is Prometheus.
+  - id: b
+    text: It gives applications one standard API, SDKs and a Collector to create and send metrics, logs and traces.
+    explanation: Correct. It stores nothing itself; it sends the signals to a store.
+  - id: c
+    text: It draws dashboards.
+    explanation: That is Grafana.
+  - id: d
+    text: It scales Deployments.
+    explanation: Scaling is the job of an autoscaler such as the HorizontalPodAutoscaler.
+  correct_option: b
+  explanation: Prometheus scrapes and stores metrics. OpenTelemetry standardises how signals are created and sent.
+- id: ats169-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of a pod and a Deployment.
+  source_readings:
+  - sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  prompt: An application writes its log only to `/var/log/app.log` inside the container. What does `kubectl logs` show?
+  options:
+  - id: a
+    text: The content of `/var/log/app.log`.
+    explanation: '`kubectl logs` does not read files inside the container.'
+  - id: b
+    text: Only the lines the container wrote to stdout and stderr, so here nothing from that file.
+    explanation: Correct. The container runtime saves only stdout and stderr.
+  - id: c
+    text: An error that the pod has no logs volume.
+    explanation: No volume is needed for logs.
+  - id: d
+    text: The node system log.
+    explanation: '`kubectl logs` reads container output, not the node log.'
+  correct_option: b
+  explanation: Write logs to stdout and stderr so the runtime saves them and `kubectl logs` can read them.
+- id: ats169-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what metrics-server does.
+  source_readings:
+  - sections/section-010/module-30/course-020-resource-metrics-and-kubectl-top.md
+  prompt: '`kubectl top pods` prints `error: Metrics API not available`. What is the most likely cause?'
+  options:
+  - id: a
+    text: Prometheus is not installed.
+    explanation: '`kubectl top` does not read Prometheus.'
+  - id: b
+    text: The pods have no CPU limits.
+    explanation: '`kubectl top` shows usage with or without limits.'
+  - id: c
+    text: metrics-server is missing or not ready, so the APIService for `metrics.k8s.io` is not available.
+    explanation: Correct. Check its Deployment and the APIService.
+  - id: d
+    text: The kubelet has stopped on every node.
+    explanation: Then the nodes would be NotReady; the message points to the Metrics API.
+  correct_option: c
+  explanation: metrics-server serves the Metrics API through the APIService v1beta1.metrics.k8s.io.
+- id: ats169-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read CPU and memory use with kubectl top.
+  source_readings:
+  - sections/section-010/module-30/course-020-resource-metrics-and-kubectl-top.md
+  prompt: '`kubectl top pods` shows `probe` at `250m`. What does that mean?'
+  options:
+  - id: a
+    text: It uses a quarter of one CPU core right now.
+    explanation: Correct. 1000m is one core.
+  - id: b
+    text: It requests 250 millicores.
+    explanation: '`kubectl top` shows usage, not requests.'
+  - id: c
+    text: It uses 250 mebibytes of memory.
+    explanation: Memory is shown in Mi; `m` on CPU means millicores.
+  - id: d
+    text: It used 250 millicores on average over the last day.
+    explanation: metrics-server keeps only the latest values, no history.
+  correct_option: a
+  explanation: kubectl top shows the latest usage; CPU in millicores, memory in Mi.
+- id: ats169-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why the HPA needs CPU requests.
+  source_readings:
+  - sections/section-010/module-30/course-040-fix-an-hpa-that-cannot-scale.md
+  prompt: 'An HPA shows `cpu: <unknown>/50%`, and its condition says `missing request for cpu`. What fixes it?'
+  options:
+  - id: a
+    text: Delete and create the HPA again.
+    explanation: The new HPA has the same problem.
+  - id: b
+    text: Set a CPU request on the containers of the Deployment, for example with `kubectl set resources`.
+    explanation: Correct. Utilization is use divided by request.
+  - id: c
+    text: Set `maxReplicas` higher.
+    explanation: The HPA cannot compute any value yet; the maximum does not matter.
+  - id: d
+    text: Scale the Deployment by hand.
+    explanation: The HPA still cannot compute a value.
+  correct_option: b
+  explanation: Without a CPU request there is no percentage, so ScalingActive is False.
+- id: ats169-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create an HPA and watch it scale out and in.
+  source_readings:
+  - sections/section-010/module-30/course-030-scale-with-the-hpa.md
+  prompt: 'An HPA has `minReplicas: 1`, `maxReplicas: 4` and a CPU target of 50%. Two pods run at 150% average utilization. How many replicas does the HPA set?'
+  options:
+  - id: a
+    text: '3'
+    explanation: '`ceil(2 × 150 / 50)` is 6, not 3.'
+  - id: b
+    text: '6'
+    explanation: The result is 6, but the HPA never goes above `maxReplicas`.
+  - id: c
+    text: '2'
+    explanation: The pods are far above target, so the HPA scales out.
+  - id: d
+    text: '4'
+    explanation: Correct. ceil(2 × 150 / 50) = 6, capped at maxReplicas 4.
+  correct_option: d
+  explanation: desired = ceil(current replicas × current / target), kept between minReplicas and maxReplicas.

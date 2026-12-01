@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats169-010-02
+course_id: ATS169
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Delivering And Running Apps
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats169-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell continuous integration and continuous delivery apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  prompt: A pipeline runs the tests, builds a container image and pushes it to a registry on every commit. Which part of the delivery process is that?
+  options:
+  - id: a
+    text: Continuous integration.
+    explanation: Correct. CI tests and builds every change; delivery to a cluster is the other half.
+  - id: b
+    text: GitOps.
+    explanation: GitOps is about how the cluster gets its desired state, not about building images.
+  - id: c
+    text: Continuous deployment.
+    explanation: Deployment puts the built artifact into an environment; this pipeline stops at the registry.
+  - id: d
+    text: Autoscaling.
+    explanation: Autoscaling changes the number of pods at run time.
+  correct_option: a
+  explanation: CI tests and builds every commit; CD then delivers the result to an environment.
+- id: ats169-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare push and pull delivery.
+  source_readings:
+  - sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  prompt: What is the main difference between push delivery and pull delivery?
+  options:
+  - id: a
+    text: Push delivery needs Git; pull delivery does not.
+    explanation: Both usually start from Git.
+  - id: b
+    text: Pull delivery only works for Helm charts.
+    explanation: Pull delivery works with plain manifests, Kustomize and Helm.
+  - id: c
+    text: In push delivery a pipeline outside the cluster applies the change; in pull delivery an agent inside the cluster reads Git and applies it.
+    explanation: Correct. The pipeline then needs no credentials for the cluster.
+  - id: d
+    text: Push delivery is faster because it skips the API server.
+    explanation: Every change goes through the API server, whoever applies it.
+  correct_option: c
+  explanation: 'Push: the pipeline holds cluster credentials and runs the apply. Pull: an agent in the cluster pulls Git and applies it, again and again.'
+- id: ats169-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the GitOps principles.
+  source_readings:
+  - sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  prompt: Which statement is one of the four OpenGitOps principles?
+  options:
+  - id: a
+    text: Every change must be built by a CI pipeline.
+    explanation: CI is useful, but it is not a GitOps principle.
+  - id: b
+    text: The desired state is kept in a store that is versioned and cannot be changed afterwards, such as Git.
+    explanation: Correct. The others are declarative, pulled automatically and continuously reconciled.
+  - id: c
+    text: Only one person may approve a change.
+    explanation: GitOps says nothing about the number of reviewers.
+  - id: d
+    text: The cluster must run Flux.
+    explanation: Flux and Argo CD are both GitOps tools; the principles name no tool.
+  correct_option: b
+  explanation: Declarative, versioned and immutable, pulled automatically, continuously reconciled.
+- id: ats169-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what source-controller and kustomize-controller do.
+  source_readings:
+  - sections/section-010/module-20/course-020-flux-sources-and-kustomizations.md
+  prompt: You create a `GitRepository` and a `Kustomization`. Which Flux controller applies the manifests to the cluster?
+  options:
+  - id: a
+    text: source-controller.
+    explanation: source-controller fetches the repository and stores it as an artifact; it applies nothing.
+  - id: b
+    text: helm-controller.
+    explanation: helm-controller installs Helm releases from `HelmRelease` objects.
+  - id: c
+    text: notification-controller.
+    explanation: notification-controller sends and receives events and webhooks.
+  - id: d
+    text: kustomize-controller.
+    explanation: Correct. It builds the path from the artifact and applies the result.
+  correct_option: d
+  explanation: 'GitRepository: source-controller fetches. Kustomization: kustomize-controller builds and applies.'
+- id: ats169-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the state of a Flux object.
+  source_readings:
+  - sections/section-010/module-20/course-020-flux-sources-and-kustomizations.md
+  prompt: A `GitRepository` shows `READY False` with the message `couldn't find remote ref "refs/heads/master"`. What is the most likely fix?
+  options:
+  - id: a
+    text: Set `spec.ref.branch` to the branch the repository really has, for example `main`.
+    explanation: Correct. The repository has no branch `master`.
+  - id: b
+    text: Restart the pods in `flux-system`.
+    explanation: The controller works; it was asked for a branch that does not exist.
+  - id: c
+    text: 'Add `prune: true`.'
+    explanation: '`prune` is a field of the `Kustomization` and has nothing to do with fetching.'
+  - id: d
+    text: Run `kubectl apply -f` on the manifests in the repository.
+    explanation: That bypasses GitOps and leaves the source broken.
+  correct_option: a
+  explanation: Read the `Ready` condition; it names the problem. A missing remote ref means a wrong branch.
+- id: ats169-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Change an application through Git.
+  source_readings:
+  - sections/section-010/module-20/course-030-change-the-app-through-git.md
+  prompt: Flux manages the Deployment `relay` with 3 replicas from Git. Someone runs `kubectl scale deployment relay --replicas=5`. What happens?
+  options:
+  - id: a
+    text: '`relay` keeps 5 replicas until someone changes Git.'
+    explanation: Flux applies Git again at the next reconcile.
+  - id: b
+    text: Flux deletes `relay` because it was changed by hand.
+    explanation: Pruning removes objects missing from Git, not changed ones.
+  - id: c
+    text: Flux sets `relay` back to 3 replicas at the next reconcile, because Git says 3.
+    explanation: Correct. A manual change is drift, and Flux undoes it.
+  - id: d
+    text: Flux commits the change to Git.
+    explanation: Flux reads Git; it does not write manifests back.
+  correct_option: c
+  explanation: Git is the source of truth. To change the cluster, change Git; drift is undone at the next reconcile.
+- id: ats169-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make Flux act at once.
+  source_readings:
+  - sections/section-010/module-20/course-030-change-the-app-through-git.md
+  prompt: You pushed a commit and do not want to wait for the interval of the `GitRepository`. What do you do with kubectl?
+  options:
+  - id: a
+    text: Delete the pods of source-controller.
+    explanation: That restarts the controller and is not needed.
+  - id: b
+    text: Set a new value for the annotation `reconcile.fluxcd.io/requestedAt` on the `GitRepository`.
+    explanation: Correct. Flux reconciles an object at once when this annotation changes.
+  - id: c
+    text: Change `spec.interval` to `0s`.
+    explanation: An interval must be greater than zero; this does not request a reconcile.
+  - id: d
+    text: Run `git pull` in the cluster.
+    explanation: There is no Git checkout in the cluster to pull into.
+  correct_option: b
+  explanation: '`kubectl annotate ... reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite` asks Flux to reconcile now; the Flux CLI does the same.'

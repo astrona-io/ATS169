@@ -1,0 +1,196 @@
+# Course manifest for ATS169 - Kubernetes Fundamentals: Delivering And Running Apps (ATP031).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to official project documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS169
+  title: 'Kubernetes Fundamentals: Delivering And Running Apps'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Delivering And Running Apps, the
+    last domain of Kubernetes Fundamentals: packaging and patching applications with Helm and Kustomize,
+    delivering them from Git with Flux, and observing and autoscaling them with metrics-server and
+    the HorizontalPodAutoscaler.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Delivering And Running Apps
+  description: Package and patch applications with Helm and Kustomize, deliver them from Git with
+    Flux, and observe and autoscale them.
+  status: alpha
+  content:
+  - type: reading
+    title: Delivering And Running Apps
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Helm And Kustomize
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Helm Charts And Releases
+    path: sections/section-010/module-10/course-010-helm-charts-and-releases.md
+  - type: reading
+    title: Upgrade, Roll Back And Uninstall
+    path: sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  - type: reading
+    title: Kustomize Overlays
+    path: sections/section-010/module-10/course-030-kustomize-overlays.md
+  - type: reading
+    title: Install With Helm, Patch With Kustomize — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Install With Helm, Patch With Kustomize
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 20m
+    topic: application-packaging
+    task_kind: build
+    learning_goals:
+    - Install and upgrade a Helm release with your own values, and apply a Kustomize overlay that
+      patches a base.
+    tags:
+    - kubernetes
+    - helm
+    - kustomize
+    - application-delivery
+    resources:
+    - name: Using Helm
+      url: https://helm.sh/docs/intro/using_helm/
+    - name: Declarative management of Kubernetes objects using Kustomize
+      url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  - type: reading
+    title: Install With Helm, Patch With Kustomize — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Helm And Kustomize'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: GitOps With Flux
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: CI/CD And GitOps
+    path: sections/section-010/module-20/course-010-ci-cd-and-gitops.md
+  - type: reading
+    title: Flux Sources And Kustomizations
+    path: sections/section-010/module-20/course-020-flux-sources-and-kustomizations.md
+  - type: reading
+    title: Change The App Through Git
+    path: sections/section-010/module-20/course-030-change-the-app-through-git.md
+  - type: reading
+    title: Sync An App From Git With Flux — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Sync An App From Git With Flux
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: gitops
+    task_kind: build
+    learning_goals:
+    - Point Flux at a Git repository, sync an application from it, and change the application by
+      pushing a commit.
+    tags:
+    - kubernetes
+    - gitops
+    - flux
+    - git
+    resources:
+    - name: Flux core concepts
+      url: https://fluxcd.io/flux/concepts/
+    - name: Flux GitRepository
+      url: https://fluxcd.io/flux/components/source/gitrepositories/
+    - name: Flux Kustomization
+      url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  - type: reading
+    title: Sync An App From Git With Flux — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: GitOps With Flux'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Observability And Autoscaling
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Metrics, Logs And Traces
+    path: sections/section-010/module-30/course-010-metrics-logs-and-traces.md
+  - type: reading
+    title: Resource Metrics And kubectl top
+    path: sections/section-010/module-30/course-020-resource-metrics-and-kubectl-top.md
+  - type: reading
+    title: Scale With The HPA
+    path: sections/section-010/module-30/course-030-scale-with-the-hpa.md
+  - type: reading
+    title: Fix An HPA That Cannot Scale
+    path: sections/section-010/module-30/course-040-fix-an-hpa-that-cannot-scale.md
+  - type: reading
+    title: Scale A Deployment Automatically Under Load — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Scale A Deployment Automatically Under Load
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: autoscaling
+    task_kind: build
+    learning_goals:
+    - Give a Deployment a CPU request, create a HorizontalPodAutoscaler for it, and watch it scale
+      out under load.
+    tags:
+    - kubernetes
+    - hpa
+    - autoscaling
+    - metrics-server
+    resources:
+    - name: Horizontal Pod Autoscaling
+      url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+    - name: HorizontalPodAutoscaler walkthrough
+      url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+    - name: Resource metrics pipeline
+      url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  - type: reading
+    title: Scale A Deployment Automatically Under Load — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Observability And Autoscaling'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70

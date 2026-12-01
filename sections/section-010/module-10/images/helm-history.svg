@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 275" width="780" height="275" role="img" aria-labelledby="title desc">
+  <title id="title">The history of a Helm release</title>
+  <desc id="desc">Three revisions of the release beacon from left to right. Revision 1 install with nginx 1.30.8, superseded. Revision 2 upgrade to nginx 1.31.10, superseded. Revision 3 rollback to 1, which copies the chart and values of revision 1 and is now deployed. Each revision is a Secret sh.helm.release.v1.beacon.vN.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<text class="label" x="20" y="28">RELEASE beacon, NAMESPACE starfleet</text>
+  <rect class="drop" x="20" y="50" width="220" height="100" rx="8"/>
+  <text class="strong" x="35" y="77">revision 1: install</text>
+  <text class="code" x="35" y="102">nginx 1.30.8, replicas 2</text>
+  <text x="35" y="127">superseded</text>
+  <path class="line" d="M240 100 L275 100" marker-end="url(#arrow)"/>
+  <rect class="drop" x="280" y="50" width="220" height="100" rx="8"/>
+  <text class="strong" x="295" y="77">revision 2: upgrade</text>
+  <text class="code" x="295" y="102">nginx 1.31.10, replicas 2</text>
+  <text x="295" y="127">superseded</text>
+  <path class="okline" d="M500 100 L535 100" marker-end="url(#arrowok)"/>
+  <rect class="ok" x="540" y="50" width="220" height="100" rx="8"/>
+  <text class="strong" x="555" y="77">revision 3: rollback</text>
+  <text class="code" x="555" y="102">nginx 1.30.8, replicas 2</text>
+  <text class="good" x="555" y="127">deployed</text>
+  <path class="dashed" d="M130 150 C 160 200, 600 200, 650 152" marker-end="url(#arrow)"/>
+  <text class="label" x="290" y="232">helm rollback beacon 1 copies revision 1</text>
+  <text class="label" x="20" y="262">Each revision is a Secret: sh.helm.release.v1.beacon.v1, .v2, .v3</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">The GitOps change loop</title>
+  <desc id="desc">You commit and push a change to the repository. source-controller fetches the new commit, kustomize-controller applies it, and the Deployment relay changes to 3 replicas. A manual kubectl scale to 5 is drift; the next reconcile sets it back to 3 from Git.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="ask" x="20" y="60" width="130" height="60" rx="8"/><text class="strong" x="85" y="86" text-anchor="middle">you</text><text class="code" x="85" y="108" text-anchor="middle">git push</text>
+  <path class="line" d="M150 90 L195 90" marker-end="url(#arrow)"/>
+  <rect class="box" x="200" y="60" width="130" height="60" rx="8"/><text class="strong" x="265" y="86" text-anchor="middle">Gitea</text><text class="code" x="265" y="108" text-anchor="middle">replicas: 3</text>
+  <path class="line" d="M330 90 L375 90" marker-end="url(#arrow)"/>
+  <rect class="ask" x="380" y="60" width="150" height="60" rx="30"/><text x="455" y="86" text-anchor="middle">source, then</text><text x="455" y="106" text-anchor="middle">kustomize</text>
+  <path class="okline" d="M530 90 L575 90" marker-end="url(#arrowok)"/>
+  <rect class="ok" x="580" y="60" width="180" height="60" rx="8"/><text class="strong" x="670" y="86" text-anchor="middle">relay</text><text x="670" y="108" text-anchor="middle">3 replicas</text>
+  <rect class="drop" x="580" y="170" width="180" height="50" rx="8"/><text class="code" x="670" y="200" text-anchor="middle">kubectl scale ... 5</text>
+  <path class="dashed" d="M640 168 L640 122" marker-end="url(#arrowbad)"/>
+  <path class="okline" d="M455 120 C 470 190, 520 200, 578 195" marker-end="url(#arrowok)"/>
+  <text class="label" x="300" y="225">next reconcile sets 3 again</text>
+  <text class="label" x="20" y="240">Git is the source of truth: change it there, not in the cluster.</text>
+</svg>

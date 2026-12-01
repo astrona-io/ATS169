@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: fleet
+  namespace: starfleet-169-010-02-01
+spec:
+  interval: 1m
+  url: http://gitea.gitea.svc.cluster.local:3000/astrona/fleet.git
+  ref:
+    branch: main

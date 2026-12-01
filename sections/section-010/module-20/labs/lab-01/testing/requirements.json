@@ -1,0 +1,29 @@
+{
+  "context": "kind-astro-ats-169-lab-010-02-01",
+  "cluster": "astro-ats-169-lab-010-02-01",
+  "namespace": "starfleet-169-010-02-01",
+  "resources": [
+    {
+      "kind": "configmap",
+      "name": "fleet-start",
+      "namespace": "starfleet-169-010-02-01",
+      "expected": {
+        "metadata": {
+          "name": "fleet-start"
+        }
+      }
+    },
+    {
+      "kind": "deployment",
+      "name": "gitea",
+      "namespace": "gitea",
+      "expected": {
+        "metadata": {
+          "name": "gitea"
+        }
+      },
+      "state": "deployment"
+    }
+  ],
+  "behavior": []
+}
