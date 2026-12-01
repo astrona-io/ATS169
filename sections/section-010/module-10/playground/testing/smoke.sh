@@ -6,6 +6,8 @@ if [[ "$(kubectl config current-context)" != "$context" ]]; then
   exit 1
 fi
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+# grep -q quits at the first match; with pipefail that can kill the writer (SIGPIPE).
+has() { grep "$@" >/dev/null; }
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/beacon/templates" "$work/shuttle/base" "$work/shuttle/overlays/prod"
 cat > "$work/beacon/Chart.yaml" <<'EOF'
@@ -40,7 +42,7 @@ spec:
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
 EOF
 helm lint "$work/beacon" >/dev/null
-helm template beacon "$work/beacon" --set replicaCount=2 | grep -q 'replicas: 2' || fail 'template renders values'
+helm template beacon "$work/beacon" --set replicaCount=2 | has 'replicas: 2' || fail 'template renders values'
 helm install beacon "$work/beacon" -n starfleet --set replicaCount=2 >/dev/null
 kubectl -n starfleet rollout status deployment/beacon --timeout=180s
 helm upgrade beacon "$work/beacon" -n starfleet --reuse-values --set image.tag=1.31.10-alpine >/dev/null
@@ -48,7 +50,7 @@ kubectl -n starfleet rollout status deployment/beacon --timeout=180s
 [ "$(kubectl -n starfleet get deployment beacon -o jsonpath='{.spec.replicas}')" = 2 ] || fail 'reuse-values keeps replicas'
 kubectl -n starfleet get secret sh.helm.release.v1.beacon.v2 >/dev/null || fail 'revision 2 secret'
 helm rollback beacon 1 -n starfleet >/dev/null
-helm history beacon -n starfleet | grep -q 'Rollback to 1' || fail 'rollback revision'
+helm history beacon -n starfleet | has 'Rollback to 1' || fail 'rollback revision'
 helm uninstall beacon -n starfleet >/dev/null
 cat > "$work/shuttle/base/deployment.yaml" <<'EOF'
 apiVersion: apps/v1

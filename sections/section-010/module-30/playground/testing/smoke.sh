@@ -6,6 +6,8 @@ if [[ "$(kubectl config current-context)" != "$context" ]]; then
   exit 1
 fi
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+# grep -q quits at the first match; with pipefail that can kill the writer (SIGPIPE).
+has() { grep "$@" >/dev/null; }
 for _ in $(seq 1 30); do
   kubectl top pods -n starfleet >/dev/null 2>&1 && break
   sleep 5
@@ -55,7 +57,7 @@ done
 [ "${replicas:-0}" -ge 2 ]
 kubectl -n starfleet rollout status deployment/probe --timeout=180s
 
-kubectl -n starfleet get events --field-selector involvedObject.kind=HorizontalPodAutoscaler,involvedObject.name=probe,reason=SuccessfulRescale -o jsonpath='{.items[*].message}' | grep -q 'above target' || fail 'the HPA recorded a scale-out event'
+kubectl -n starfleet get events --field-selector involvedObject.kind=HorizontalPodAutoscaler,involvedObject.name=probe,reason=SuccessfulRescale -o jsonpath='{.items[*].message}' | has 'above target' || fail 'the HPA recorded a scale-out event'
 kubectl -n starfleet delete pod load --wait=true
 kubectl -n starfleet delete hpa probe
 kubectl -n starfleet scale deployment probe --replicas=1
