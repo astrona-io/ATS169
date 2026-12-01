@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-169-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  type: kind
+  kind:
+    image: kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    nodes:
+      workers: 1
+    preloadImages:
+    - docker.io/library/nginx:1.30.8-alpine
+    - docker.io/library/nginx:1.31.10-alpine
+bootstrap:
+  init:
+  - name: seed-lab
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: testing/verify-start.sh
+  - name: reference-result
+    type: file
+    source: solution/apply.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: testing/wait-solved.sh
+validation:
+  scripts:
+  - name: helm-install
+    description: The chart beacon is installed as the Helm release beacon with replicaCount
+      2
+    type: file
+    source: validation/validate-helm-install.sh
+    points: 1
+  - name: helm-upgrade
+    description: The release beacon is upgraded to image tag 1.31.10-alpine and still
+      runs 2 ready replicas
+    type: file
+    source: validation/validate-helm-upgrade.sh
+    points: 1
+  - name: kustomize-overlay
+    description: 'The overlay prod is applied with kubectl apply -k: shuttle runs
+      3 ready replicas with the label env=prod'
+    type: file
+    source: validation/validate-kustomize-overlay.sh
+    points: 1

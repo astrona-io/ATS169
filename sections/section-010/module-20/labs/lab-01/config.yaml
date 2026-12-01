@@ -1,0 +1,64 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-169-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  type: kind
+  kind:
+    image: kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    nodes:
+      workers: 1
+    preloadImages:
+    - docker.io/library/nginx:1.30.8-alpine
+    - docker.io/gitea/gitea:28.4.0-rootless
+    - ghcr.io/fluxcd/helm-controller:v1.7.2
+    - ghcr.io/fluxcd/image-automation-controller:v1.3.1
+    - ghcr.io/fluxcd/image-reflector-controller:v1.3.1
+    - ghcr.io/fluxcd/kustomize-controller:v1.10.2
+    - ghcr.io/fluxcd/notification-controller:v1.10.1
+    - ghcr.io/fluxcd/source-controller:v1.10.2
+    - ghcr.io/fluxcd/source-watcher:v2.3.1
+bootstrap:
+  init:
+  - name: seed-lab
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: testing/verify-start.sh
+  - name: reference-result
+    type: file
+    source: solution/apply.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: testing/wait-solved.sh
+validation:
+  scripts:
+  - name: source-ready
+    description: The GitRepository fleet reads branch main of http://gitea.gitea.svc.cluster.local:3000/astrona/fleet.git
+      and is Ready
+    type: file
+    source: validation/validate-source-ready.sh
+    points: 1
+  - name: synced
+    description: The Kustomization fleet applies ./apps from the GitRepository fleet
+      and is Ready, and Flux created the Deployment relay
+    type: file
+    source: validation/validate-synced.sh
+    points: 1
+  - name: git-change
+    description: A pushed commit sets relay to 3 replicas in Git, Flux applied that
+      commit, and relay runs 3 ready pods
+    type: file
+    source: validation/validate-git-change.sh
+    points: 1

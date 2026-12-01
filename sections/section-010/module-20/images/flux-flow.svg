@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">How Flux turns a Git repository into running objects</title>
+  <desc id="desc">Left: the repository astrona/fleet in Gitea with the folder apps. The GitRepository fleet tells source-controller to fetch branch main every minute and store an artifact. The Kustomization fleet tells kustomize-controller to build path ./apps from that artifact and apply it. Right: the Deployment and Service relay in the namespace starfleet.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<text class="label" x="20" y="26">NAMESPACE gitea</text>
+  <rect class="box" x="20" y="40" width="195" height="110" rx="8"/>
+  <text class="strong" x="35" y="65">Gitea</text>
+  <text class="code" x="35" y="90">astrona/fleet</text>
+  <text class="code" x="35" y="112">apps/deployment.yaml</text>
+  <text class="code" x="35" y="134">apps/service.yaml</text>
+  <text class="label" x="255" y="26">NAMESPACE flux-system</text>
+  <rect class="ask" x="255" y="40" width="170" height="60" rx="30"/><text x="340" y="75" text-anchor="middle">source-controller</text>
+  <rect class="ask" x="255" y="170" width="170" height="60" rx="30"/><text x="340" y="205" text-anchor="middle">kustomize-controller</text>
+  <path class="line" d="M253 75 L218 88" marker-end="url(#arrow)"/>
+  <text class="code" x="236" y="60" text-anchor="middle">fetch</text>
+  <path class="line" d="M340 100 L340 167" marker-end="url(#arrow)"/>
+  <text class="code" x="350" y="140">artifact</text>
+  <text class="label" x="465" y="26">NAMESPACE starfleet</text>
+  <rect class="box" x="465" y="40" width="150" height="60" rx="8"/><text class="code" x="540" y="66" text-anchor="middle">GitRepository</text><text x="540" y="88" text-anchor="middle">fleet: main, 1m</text>
+  <rect class="box" x="465" y="170" width="150" height="60" rx="8"/><text class="code" x="540" y="196" text-anchor="middle">Kustomization</text><text x="540" y="218" text-anchor="middle">fleet: ./apps</text>
+  <path class="dashed" d="M463 70 L428 70"/>
+  <path class="dashed" d="M463 200 L428 200"/>
+  <path class="okline" d="M425 215 C 540 285, 670 270, 690 152" marker-end="url(#arrowok)"/>
+  <text class="code" x="600" y="270" text-anchor="middle">apply</text>
+  <rect class="ok" x="625" y="80" width="135" height="70" rx="8"/><text class="strong" x="692" y="106" text-anchor="middle">relay</text><text x="692" y="130" text-anchor="middle">Deploy, Service</text>
+</svg>

@@ -1,0 +1,10 @@
+# Number of beacon pods.
+replicaCount: 1
+
+image:
+  repository: docker.io/library/nginx
+  tag: 1.30.8-alpine
+
+service:
+  type: ClusterIP
+  port: 80

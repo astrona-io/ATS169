@@ -1,0 +1,29 @@
+{
+  "context": "kind-astro-ats-169-lab-010-03-01",
+  "cluster": "astro-ats-169-lab-010-03-01",
+  "namespace": "starfleet-169-010-03-01",
+  "resources": [
+    {
+      "kind": "service",
+      "name": "probe",
+      "namespace": "starfleet-169-010-03-01",
+      "expected": {
+        "metadata": {
+          "name": "probe"
+        }
+      }
+    },
+    {
+      "kind": "deployment",
+      "name": "metrics-server",
+      "namespace": "kube-system",
+      "expected": {
+        "metadata": {
+          "name": "metrics-server"
+        }
+      },
+      "state": "deployment"
+    }
+  ],
+  "behavior": []
+}

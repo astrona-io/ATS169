@@ -1,0 +1,25 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-169-playground-010-03
+  docs:
+    guide: docs/overview.md
+runtime:
+  type: kind
+  kind:
+    image: kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    nodes:
+      workers: 1
+    preloadImages:
+    - registry.k8s.io/metrics-server/metrics-server:v0.9.0
+    - docker.io/library/nginx:1.30.8-alpine
+    - docker.io/library/busybox:1.37.0
+    - docker.io/curlimages/curl:8.22.0
+    addons:
+      metricsServer: true
+bootstrap:
+  init:
+  - name: seed-lab
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false

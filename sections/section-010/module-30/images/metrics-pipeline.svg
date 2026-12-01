@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">How resource metrics reach kubectl top and the HPA</title>
+  <desc id="desc">On each node the kubelet measures the CPU and memory of every container. metrics-server asks every kubelet every 15 seconds and keeps the latest values. The API server forwards requests for metrics.k8s.io to metrics-server through the APIService v1beta1.metrics.k8s.io. kubectl top and the HPA controller read the numbers from the API server.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<text class="label" x="20" y="26">EVERY NODE</text>
+  <rect class="box" x="20" y="40" width="160" height="60" rx="8"/><text class="strong" x="100" y="66" text-anchor="middle">kubelet</text><text x="100" y="88" text-anchor="middle">measures containers</text>
+  <rect class="box" x="20" y="130" width="160" height="60" rx="8"/><text class="strong" x="100" y="156" text-anchor="middle">kubelet</text><text x="100" y="178" text-anchor="middle">measures containers</text>
+  <rect class="ask" x="240" y="85" width="160" height="60" rx="30"/><text class="code" x="320" y="111" text-anchor="middle">metrics-server</text><text x="320" y="132" text-anchor="middle">latest values</text>
+  <path class="line" d="M237 105 L183 72" marker-end="url(#arrow)"/>
+  <path class="line" d="M237 125 L183 158" marker-end="url(#arrow)"/>
+  <text class="code" x="210" y="125" text-anchor="middle">15s</text>
+  <rect class="box" x="460" y="85" width="150" height="60" rx="8"/><text class="strong" x="535" y="111" text-anchor="middle">API server</text><text class="code" x="535" y="132" text-anchor="middle">metrics.k8s.io</text>
+  <path class="dashed" d="M458 115 L403 115"/>
+  <text class="code" x="430" y="170" text-anchor="middle">APIService</text>
+  <rect class="ok" x="650" y="40" width="115" height="60" rx="8"/><text class="code" x="707" y="75" text-anchor="middle">kubectl top</text>
+  <rect class="ok" x="650" y="130" width="115" height="60" rx="8"/><text x="707" y="158" text-anchor="middle">HPA</text><text x="707" y="178" text-anchor="middle">controller</text>
+  <path class="okline" d="M648 70 L612 102" marker-end="url(#arrowok)"/>
+  <path class="okline" d="M648 160 L612 128" marker-end="url(#arrowok)"/>
+  <text class="label" x="20" y="240">metrics-server keeps no history; Prometheus does</text>
+</svg>

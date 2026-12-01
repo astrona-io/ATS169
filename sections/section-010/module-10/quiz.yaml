@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats169-010-01
+course_id: ATS169
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Delivering And Running Apps
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats169-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a Helm chart, values and a release are.
+  source_readings:
+  - sections/section-010/module-10/course-010-helm-charts-and-releases.md
+  prompt: You run `helm install beacon ./beacon -n starfleet`. What is `beacon` the first time it appears in that command?
+  options:
+  - id: a
+    text: The name of the chart folder.
+    explanation: The chart is the second argument, `./beacon`.
+  - id: b
+    text: The name of the release, one installed copy of the chart.
+    explanation: Correct. The same chart can be installed many times under different release names.
+  - id: c
+    text: The name of the namespace.
+    explanation: The namespace comes from `-n starfleet`.
+  - id: d
+    text: The name of the container image.
+    explanation: The image comes from the values of the chart.
+  correct_option: b
+  explanation: A chart is the package; a release is one named install of it in a namespace, with its own history.
+- id: ats169-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a chart with your own values.
+  source_readings:
+  - sections/section-010/module-10/course-010-helm-charts-and-releases.md
+  prompt: Which command shows the manifests a chart would create with `replicaCount=2`, without changing the cluster?
+  options:
+  - id: a
+    text: '`helm install beacon ./beacon --set replicaCount=2`'
+    explanation: Install applies the manifests to the cluster.
+  - id: b
+    text: '`helm get values beacon`'
+    explanation: That shows the values of an existing release.
+  - id: c
+    text: '`helm lint ./beacon`'
+    explanation: Lint checks the chart for mistakes but prints no manifests.
+  - id: d
+    text: '`helm template beacon ./beacon --set replicaCount=2`'
+    explanation: Correct. It renders the templates locally and prints the result.
+  correct_option: d
+  explanation: '`helm template` renders a chart with values and prints the manifests; nothing is sent to the cluster.'
+- id: ats169-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain where Helm stores a release.
+  source_readings:
+  - sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  prompt: Where does Helm 4 keep the history of the release `beacon` in namespace `starfleet`?
+  options:
+  - id: a
+    text: In Secrets of type `helm.sh/release.v1` in `starfleet`, one per revision.
+    explanation: Correct. Their names end in `.v1`, `.v2` and so on.
+  - id: b
+    text: In a Helm server pod in `kube-system`.
+    explanation: Helm 3 and later have no server in the cluster.
+  - id: c
+    text: Only in a file on the computer that ran `helm install`.
+    explanation: The history is in the cluster, so other people can run `helm history` too.
+  - id: d
+    text: In the annotations of the Deployment.
+    explanation: The Deployment carries labels, but the release record is a Secret.
+  correct_option: a
+  explanation: Each revision of a release is a Secret `sh.helm.release.v1.<release>.v<N>` in the namespace of the release.
+- id: ats169-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Upgrade a release without losing its values.
+  source_readings:
+  - sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  prompt: A release was installed with `--set replicaCount=2`. You run `helm upgrade beacon ./beacon --set image.tag=1.31.10-alpine` with no other flags. How many replicas run afterwards?
+  options:
+  - id: a
+    text: 2, because Helm always keeps earlier values.
+    explanation: Without `--reuse-values` or a values file, the upgrade starts from the chart defaults.
+  - id: b
+    text: 0, because the upgrade removes the Deployment.
+    explanation: The Deployment stays; only its spec changes.
+  - id: c
+    text: The chart default, here 1, because only the values on this command are passed.
+    explanation: Correct. Add `--reuse-values` or pass the same values file every time.
+  - id: d
+    text: 3, because an upgrade adds one replica.
+    explanation: An upgrade does not add replicas by itself.
+  correct_option: c
+  explanation: '`helm upgrade` uses the chart defaults plus the values on its command line, unless `--reuse-values` is given.'
+- id: ats169-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Roll back a release.
+  source_readings:
+  - sections/section-010/module-10/course-020-upgrade-roll-back-and-uninstall.md
+  prompt: The history of `beacon` shows revisions 1 and 2. You run `helm rollback beacon 1`. What does `helm history` show next?
+  options:
+  - id: a
+    text: Only revision 1; revision 2 is deleted.
+    explanation: A rollback never deletes history.
+  - id: b
+    text: Revisions 1 and 2, with 1 marked deployed again.
+    explanation: Helm writes a new revision instead of reusing an old number.
+  - id: c
+    text: An error, because you can only roll back to the previous revision.
+    explanation: You can name any earlier revision.
+  - id: d
+    text: A new revision 3, "Rollback to 1", with the chart and values of revision 1.
+    explanation: Correct. History always moves forward.
+  correct_option: d
+  explanation: A rollback writes a new revision that copies an old one; the old revisions stay as `superseded`.
+- id: ats169-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a Kustomize overlay.
+  source_readings:
+  - sections/section-010/module-10/course-030-kustomize-overlays.md
+  prompt: 'An overlay folder holds a `kustomization.yaml` with `resources: [../../base]` and `replicas` for `shuttle`. Which command applies it?'
+  options:
+  - id: a
+    text: '`kubectl apply -k overlays/prod`'
+    explanation: Correct. `-k` runs Kustomize on the folder and applies the result.
+  - id: b
+    text: '`kubectl apply -f overlays/prod`'
+    explanation: '`-f` treats `kustomization.yaml` as a manifest, and it is not a Kubernetes object.'
+  - id: c
+    text: '`helm install prod overlays/prod`'
+    explanation: Helm needs a chart, not a Kustomize folder.
+  - id: d
+    text: '`kubectl kustomize overlays/prod`'
+    explanation: That prints the result but does not apply it.
+  correct_option: a
+  explanation: '`kubectl kustomize` builds and prints; `kubectl apply -k` builds and applies.'
+- id: ats169-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between Helm and Kustomize.
+  source_readings:
+  - sections/section-010/module-10/course-030-kustomize-overlays.md
+  prompt: Which statement about Helm and Kustomize is true?
+  options:
+  - id: a
+    text: Kustomize needs a separate install before kubectl can use it.
+    explanation: Kustomize is built into `kubectl`.
+  - id: b
+    text: Helm works with plain manifests and has no templates.
+    explanation: Helm charts are templates plus values; Kustomize uses plain manifests.
+  - id: c
+    text: Helm tracks each install as a release with a history; Kustomize applies its result like `kubectl apply` and tracks nothing.
+    explanation: Correct. That is why only Helm can roll back by revision number.
+  - id: d
+    text: Both store their history in Secrets.
+    explanation: Only Helm stores releases in Secrets.
+  correct_option: c
+  explanation: 'Helm: chart, values, releases with history. Kustomize: base plus overlays of plain YAML, built into kubectl, no history.'

@@ -1,0 +1,43 @@
+{
+  "context": "kind-astro-ats-169-lab-010-01-01",
+  "cluster": "astro-ats-169-lab-010-01-01",
+  "namespace": "starfleet-169-010-01-01",
+  "resources": [
+    {
+      "kind": "namespace",
+      "name": "starfleet-169-010-01-01",
+      "namespace": "",
+      "expected": {
+        "metadata": {
+          "name": "starfleet-169-010-01-01"
+        }
+      }
+    },
+    {
+      "kind": "deployment",
+      "name": "shuttle",
+      "namespace": "starfleet-169-010-01-01",
+      "outcome": "kustomize-overlay",
+      "expected": {
+        "metadata": {
+          "name": "shuttle",
+          "namespace": "starfleet-169-010-01-01",
+          "labels": {
+            "app": "shuttle",
+            "env": "prod"
+          }
+        },
+        "spec": {
+          "replicas": 3,
+          "selector": {
+            "matchLabels": {
+              "app": "shuttle"
+            }
+          }
+        }
+      },
+      "state": "deployment"
+    }
+  ],
+  "behavior": []
+}
